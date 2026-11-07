@@ -8,7 +8,7 @@ import yaml from "@modyfi/vite-plugin-yaml";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
-    // Use 5173 locally to avoid conflicting with Cursor's port-forward on 8080 (HF Space app_port).
+    // Listen on localhost only so the dev server isn't reachable from the network.
     host: "127.0.0.1",
     port: 5173,
     strictPort: false,
@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => ({
   ].filter(Boolean),
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 }));
