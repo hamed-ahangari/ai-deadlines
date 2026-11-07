@@ -25,7 +25,7 @@ const App = () => (
           <footer className="text-center text-sm text-neutral-400 py-4 border-t border-neutral-200">
             Forked from{" "}
             <a
-              href="https://huggingface.co/spaces/ai-deadlines/ai-deadlines"
+              href="https://huggingface.co/spaces/huggingface/ai-deadlines"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"
