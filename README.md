@@ -1,139 +1,83 @@
-# Conference Deadlines for Multimedia Forensics-related papers 
+# MM Forensics Conference Deadlines
 
 **Live site: https://mmforens-deadlines.pages.dev/**
 
-A web app to quickly see submission deadlines to top CV/forensics/AI conferences.
+Submission deadlines for conferences and workshops relevant to multimedia forensics and computer vision: deepfake detection, watermarking, steganography, media authenticity, and biometrics.
 
-Forked from [Hugging Face AI Deadlines](https://huggingface.co/spaces/ai-deadlines/ai-deadlines), focused on Computer Vision and Multimedia Forensics.
+Forked from [Hugging Face AI Deadlines](https://huggingface.co/spaces/huggingface/ai-deadlines) ([source](https://github.com/huggingface/ai-deadlines)), which is based on [paperswithcode/ai-deadlines](https://github.com/paperswithcode/ai-deadlines).
 
-## Project info
+## Features
 
-This project is entirely based on the awesome https://github.com/paperswithcode/ai-deadlines. As that repository is no longer maintained, we decided to make an up-to-date version along with a new UI. It was bootstrapped using [Lovable](https://lovable.dev/) and [Cursor](https://www.cursor.com/).
+- Upcoming deadlines sorted by date, with countdowns in your local time
+- Filters for topic, country, top-tier venues (ERA A), open submissions, and past conferences
+- Month and year calendar views
+- Machine-readable feeds: [`/conferences.json`](https://mmforens-deadlines.pages.dev/conferences.json), [`/conferences-open.json`](https://mmforens-deadlines.pages.dev/conferences-open.json), [`/llms.txt`](https://mmforens-deadlines.pages.dev/llms.txt)
 
-It is hosted at https://huggingface.co/spaces/huggingface/ai-deadlines.
+## Run locally
 
-New data is automatically fetched by AI Agents, which regularly open pull requests. See the [agents](agents) folder for details.
+Requires Node.js 22 (pinned in [`.nvmrc`](.nvmrc)).
 
-Before that, we used to fetch data from https://github.com/ccfddl/ccf-deadlines/tree/main/conference/AI. 
-
-## Contribute
-
-Contributions are very welcome!
-
-To keep things minimal, we mainly focus on top-tier conferences in AI.
-
-To add or update a deadline:
-- Fork the repository
-- Add a new block to the appropriate conference file in [src/data/conferences/](src/data/conferences/). Do not update an existing block of a previous time the conference took place but rather add a new block at the bottom of the file
-- Make sure it has the `title`, `year`, `id`, `link`, `deadlines`, `date`, `city`, `country`, `tags` attributes
-    + For deadlines that use "Anywhere on Earth" timing, always use `AoE` (not `UTC-12`). Other supported formats: IANA timezone names (e.g. `Asia/Seoul`), `UTC±X`, `GMT±X`. See available IANA timezone strings [here](https://momentjs.com/timezone/).
-- Optionally add a `venue`, `note` and `hindex` (this refers to the h5-index from [here](https://scholar.google.com/citations?view_op=top_venues&vq=eng)) which indicates the importance of a conference
-
-You can add any custom number of deadlines, with any custom string for the `type` and `label`. The app will simply use the first upcoming deadline to showcase a deadline counter, and display all upcoming deadlines in the conference details card.
-
-Example:
-```yaml
-- title: BestConf
-  year: 2022
-  id: bestconf22  # title as lower case + last two digits of year
-  full_name: Best Conference for Anything  # full conference name
-  link: link-to-website.com
-  deadlines:
-    - type: abstract
-      label: Abstract deadline
-      date: '2025-10-09 13:59:59'
-      timezone: GMT+02
-    - type: submission
-      label: Paper submission deadline
-      date: '2025-10-09 13:59:59'
-      timezone: GMT+02
-  timezone: Asia/Seoul
-  city: Incheon
-  country: South Korea
-  venue: Incheon Conference Centre, South Korea
-  date: September, 18-22, 2022
-  start: YYYY-MM-DD
-  end: YYYY-MM-DD
-  paperslink: link-to-full-paper-list.com
-  pwclink: link-to-papers-with-code.com
-  hindex: 100.0
-  tags:
-  - machine learning
-  note: Important
-```
-- Send a pull request to update the appropriate conference file in [src/data/conferences/](src/data/conferences/).
-
-## How to run locally
-
-If you want to work locally using your own IDE, you can clone this repo and push changes.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone https://github.com/huggingface/ai-deadlines
-
-# Step 2: Navigate to the project directory.
+```bash
+git clone https://github.com/hamed-ahangari/ai-deadlines.git
 cd ai-deadlines
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci
+npm run dev        # http://127.0.0.1:5173
 ```
 
-This runs the app at http://localhost:8080/.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Generate feeds and build the site into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run validate` | Check all conference data |
+| `npm run lint` | Lint the code |
 
-## Deploy with Docker
+## Add or update a conference
 
-First build the Docker image as follows:
+Each conference series has one YAML file in [`src/data/conferences/`](src/data/conferences/), with one block per year. Add a new year as a new block at the bottom of the file; don't edit blocks of past years.
 
-```bash
-docker build -t ai-deadlines .
+```yaml
+- title: IH&MMSec            # no year in the title
+  year: 2027
+  id: ihmmsec27              # lowercase title + 2-digit year; hyphens allowed (e.g. wacv27-r1)
+  full_name: ACM Workshop on Information Hiding and Multimedia Security
+  link: https://www.ihmmsec.org
+  deadlines:
+  - type: submission         # "submission" deadlines drive the "Open submissions only" filter
+    label: Paper Submission
+    date: '2027-02-15 23:59:59'
+    timezone: AoE
+  - type: notification
+    label: Author Notification
+    date: '2027-04-12 23:59:59'
+    timezone: AoE
+  date: June 23-25, 2027
+  start: '2027-06-23'
+  end: '2027-06-25'
+  city: Pittsburgh, PA
+  country: USA               # must match existing values exactly; drives the country filter
+  venue: Optional venue name
+  era_rating: a              # optional; "a" appears under "Top tier only"
+  note: Optional note; may contain links.
+  tags:
+  - signal-processing
+  - computer-vision
 ```
 
-Next it can be run as follows:
+- Deadline dates use `'YYYY-MM-DD HH:mm:ss'`.
+- Timezones: use `AoE` for Anywhere on Earth (never `UTC-12`); otherwise an IANA name (`Asia/Seoul`), `UTC±X`, or `GMT±X`.
+- Reuse existing tags so topic filters stay consistent.
 
-```bash
-docker run -it -p 8080:8080 ai-deadlines
-```
+Run `npm run validate` before opening a pull request. CI runs the same check on every change to conference data.
 
-You can see it in your web browser at http://localhost:8080/.
+## Deployment
 
-## Deploy on the cloud
+Cloudflare Pages builds `main` with `npm run build` and serves `dist/`. The build also generates the JSON and `llms.txt` feeds.
 
-One way to deploy this on a cloud is by using [Artifact Registry](https://cloud.google.com/artifact-registry/docs) (for hosting the Docker image) and [Cloud Run](https://cloud.google.com/run?hl=en) (a serverless service by Google to run Docker containers). See [this YouTube video](https://youtu.be/cw34KMPSt4k?si=UbzNRobNzib93uDl) for a nice intro.
+## Tech stack
 
-Make sure to:
-- create a [Google Cloud project](https://console.cloud.google.com/)
-- set up a billing account
-- have the [gcloud SDK installed](https://cloud.google.com/sdk/docs/install).
-
-To deploy, simply run:
-
-```bash
-gcloud auth login
-gcloud auth application-default login
-gcloud run deploy --source .
-```
-
-## Technologies used
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Vite, React, TypeScript, Tailwind CSS, and shadcn/ui (Radix UI).
 
 ## License
 
-This project is licensed under [MIT](LICENSE).
-
-## Maintainers
-
-Feel free to just open an issue. Otherwise contact @nielsrogge
+[MIT](LICENSE)

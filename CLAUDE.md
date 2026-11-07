@@ -1,81 +1,48 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for AI coding assistants working in this repository.
 
-## Project Overview
-This is an AI Conference Deadlines web application that displays submission deadlines for top AI conferences like NeurIPS and ICLR. It's a React/TypeScript web app built with Vite, using shadcn-ui components and Tailwind CSS.
+## Project
 
-## Development Commands
+MM Forensics Conference Deadlines: a static React + TypeScript site listing submission deadlines for multimedia forensics and computer vision venues. Built with Vite, Tailwind CSS, and shadcn/ui; deployed to Cloudflare Pages (https://mmforens-deadlines.pages.dev). Forked from Hugging Face AI Deadlines.
+
+## Commands
+
+Node.js 22 (`.nvmrc`).
+
 ```bash
-# Install dependencies
-npm i
-
-# Start development server (runs on http://localhost:8080)
-npm run dev
-
-# Build for production
-npm run build
-
-# Build for development
-npm run build:dev
-
-# Lint code
-npm run lint
-
-# Preview production build
-npm preview
+npm ci                # install
+npm run dev           # dev server at http://127.0.0.1:5173
+npm run build         # generate feeds, then vite build into dist/
+npm run preview       # serve the production build
+npm run validate      # validate src/data/conferences/*.yml (also runs in CI)
+npm run lint          # eslint
 ```
 
-## Architecture
+## Structure
 
-### Core Structure
-- **Frontend**: React 18 + TypeScript + Vite
-- **UI Framework**: shadcn-ui components with Radix UI primitives
-- **Styling**: Tailwind CSS with custom animations
-- **Data Source**: Individual YAML files per conference (`src/data/conferences/`) updated via GitHub Actions
-- **State Management**: React hooks, no external state management library
+- `src/pages/`: routes `Index` (list and filters), `Calendar`, `NotFound`
+- `src/components/`: `Header`, `ConferenceCard`, `ConferenceDialog`; shadcn primitives in `ui/`
+- `src/utils/`: `conferenceLoader`, `deadlineUtils`, `dateUtils`, `conferenceUtils`, `countryExtractor`
+- `src/types/conference.ts`: `Conference` and `Deadline` types
+- `src/data/conferences/`: one YAML file per conference series, one block per year
+- `scripts/validate-conferences.ts`: zod schema for the conference data
+- `scripts/generate-feeds.ts`: writes `public/conferences.json`, `public/conferences-open.json`, and `public/llms.txt` (generated at build time, git-ignored)
+- `.github/workflows/validate-conferences.yml`: runs `npm run validate` on data changes
+- `@/*` resolves to `src/*`
 
-### Key Directories
-- `src/components/` - React components (UI components in `ui/` subdirectory)
-- `src/pages/` - Route components (Index, Calendar, NotFound)
-- `src/data/` - Conference data in YAML format
-- `src/types/` - TypeScript type definitions
-- `src/utils/` - Utility functions for date handling and conference processing
-- `src/hooks/` - Custom React hooks
+## Data conventions
 
-### Main Components
-- `ConferenceList` - Primary list view of conferences
-- `ConferenceCard` - Individual conference display card
-- `ConferenceDialog` - Detailed conference information modal
-- `FilterBar` - Conference filtering and search functionality
-- `ConferenceCalendar` - Calendar view of conferences
-- `Header` - Navigation and app header
+- Add a new block for each year; don't edit past years.
+- `id`: lowercase title + 2-digit year; hyphens allowed (`wacv27-r1`). `title` has no year.
+- Deadline `date`: `'YYYY-MM-DD HH:mm:ss'`. Timezone: `AoE` for Anywhere on Earth (never `UTC-12`); otherwise an IANA name, `UTC±X`, or `GMT±X`.
+- `type: submission` is what the "Open submissions only" filter checks. Other types are free-form (`registration`, `notification`, `camera_ready`, …), and `label` is shown as written.
+- `country` must match existing values exactly (`USA`, `United Kingdom`, …) because the country filter uses it as-is. `city` is display only.
+- `era_rating: a` marks a conference as top tier.
+- Reuse existing tags; each distinct tag becomes a filter button.
 
-### Data Model
-Conferences are defined by the `Conference` interface in `src/types/conference.ts` with properties including:
-- Basic info: `title`, `year`, `id`, `full_name`, `link`
-- Dates: `deadline`, `abstract_deadline`, `date`, `start`, `end`
-- Location: `city`, `country`, `venue`
-- Metadata: `tags`, `hindex`, `note`
+## Notes
 
-### Configuration Files
-- `vite.config.ts` - Vite configuration with YAML plugin for loading conference data
-- `tailwind.config.ts` - Tailwind CSS configuration with custom theme
-- `components.json` - shadcn-ui component configuration
-- `tsconfig.json` - TypeScript configuration
-
-### Data Updates
-Conference data is automatically updated via GitHub Actions workflow (`.github/workflows/update-conferences.yml`) that fetches from ccfddl repository and creates pull requests with updates to individual conference files.
-
-### Path Aliases
-- `@/*` maps to `src/*` for cleaner imports
-
-## Data Conventions
-- **Timezone for deadlines**: Always use `AoE` (Anywhere on Earth, equivalent to UTC-12) for conference deadline timezones. Never use `UTC-12` — use `AoE` for consistency and clarity.
-- Supported timezone formats in YAML: `AoE`, IANA names (e.g. `Asia/Seoul`), `UTC±X`, `GMT±X`
-
-## Development Notes
-- The app uses a YAML plugin to import conference data directly in components
-- All UI components follow shadcn-ui patterns and conventions
-- The project uses React Router for client-side routing
-- Date handling uses `date-fns` and `date-fns-tz` for timezone support
+- YAML is imported at build time via `@modyfi/vite-plugin-yaml`.
+- Dates and timezones use `date-fns` and `date-fns-tz`.
+- Routing uses `react-router` v7.
