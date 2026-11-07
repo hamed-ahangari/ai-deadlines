@@ -82,7 +82,7 @@
   era_rating: a
 - title: WACV R1
   year: 2027
-  id: wacv27_r1
+  id: wacv27-r1
   full_name: WACV 2027 Round 1 — IEEE/CVF Winter Conference on Applications of Computer Vision
   link: https://wacv.thecvf.com/
   deadlines:
@@ -129,7 +129,7 @@
   era_rating: a
 - title: WACV R2
   year: 2027
-  id: wacv27_r2
+  id: wacv27-r2
   full_name: WACV 2027 Round 2 — IEEE/CVF Winter Conference on Applications of Computer Vision
   link: https://wacv.thecvf.com/
   deadlines:
