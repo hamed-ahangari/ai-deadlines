@@ -12,12 +12,43 @@
     label: Author Notification
     date: '2026-04-13 23:59:59'
     timezone: AoE
-  date: June 17, 2026
+  - type: camera_ready
+    label: Camera-ready Deadline
+    date: '2026-05-04 23:59:59'
+    timezone: AoE
+  date: June 17-19, 2026
   start: '2026-06-17'
-  end: '2026-06-17'
+  end: '2026-06-19'
   city: Florence
   country: Italy
   note: "Annual ACM workshop dedicated to watermarking, steganography, steganalysis, multimedia forensics, and content authentication. Running since 2013 (14th edition)."
+  tags:
+  - signal-processing
+  - computer-vision
+- title: IH&MMSec
+  year: 2027
+  id: ihmmsec27
+  full_name: 15th ACM Workshop on Information Hiding and Multimedia Security
+  link: https://www.ihmmsec.org
+  deadlines:
+  - type: submission
+    label: Paper Submission
+    date: '2027-02-15 23:59:59'
+    timezone: AoE
+  - type: notification
+    label: Author Notification
+    date: '2027-04-12 23:59:59'
+    timezone: AoE
+  - type: camera_ready
+    label: Camera-ready Deadline
+    date: '2027-05-03 23:59:59'
+    timezone: AoE
+  date: June 23-25, 2027
+  start: '2027-06-23'
+  end: '2027-06-25'
+  city: Pittsburgh, PA
+  country: USA
+  note: "Workshop dates and location confirmed on the official website (ACM approval in process). Deadlines are ESTIMATES based on the 2024-2026 editions (submission mid-February, notification mid-April, camera-ready early May); the official call for papers has not been published yet. Special-session proposals were due in early-to-mid December in previous years."
   tags:
   - signal-processing
   - computer-vision
