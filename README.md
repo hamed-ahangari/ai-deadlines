@@ -1,4 +1,4 @@
-# MM Forensics Conference Deadlines
+# Conference and Workshop Deadlines for MM Forensics
 
 **Live site: https://mmforens-deadlines.pages.dev/**
 
@@ -30,6 +30,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build` | Generate feeds and build the site into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run validate` | Check all conference data |
+| `npm run typecheck` | Run TypeScript type checking |
 | `npm run lint` | Lint the code |
 
 ## Add or update a conference

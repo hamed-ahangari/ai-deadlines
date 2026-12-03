@@ -1,4 +1,4 @@
 declare module '*.yml' {
-  const data: any;
+  const data: unknown;
   export default data;
-} 
+}

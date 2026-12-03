@@ -1,38 +1,51 @@
-import { Conference } from "@/types/conference";
-import { getDeadlineInLocalTime } from './dateUtils';
+import type { Conference } from '../types/conference';
+import { parseDeadlineToUtc } from './dateUtils';
 import { getPrimaryDeadline } from './deadlineUtils';
 
 /**
- * Sort conferences by their primary deadline (next upcoming or most recent past)
+ * Format `city, country` for compact display.
+ */
+export function getCityCountry(
+  conference: Pick<Conference, 'city' | 'country'>
+): string {
+  return [conference.city, conference.country].filter(Boolean).join(', ');
+}
+
+/**
+ * Format full location preferring `venue`, then `city, country`.
+ */
+export function getLocationString(
+  conference: Pick<Conference, 'venue' | 'city' | 'country'>,
+  fallback = ''
+): string {
+  if (conference.venue) {
+    return conference.venue;
+  }
+  return getCityCountry(conference) || fallback;
+}
+
+/**
+ * Sort conferences by their primary deadline (next upcoming or most recent past).
  */
 export function sortConferencesByDeadline(conferences: Conference[]): Conference[] {
-  return [...conferences].sort((a, b) => {
-    const aPrimaryDeadline = getPrimaryDeadline(a);
-    const bPrimaryDeadline = getPrimaryDeadline(b);
-    
-    // If either conference has no deadlines, place it later in the list
-    if (!aPrimaryDeadline || !bPrimaryDeadline) {
-      if (!aPrimaryDeadline && !bPrimaryDeadline) return 0;
-      if (!aPrimaryDeadline) return 1;
-      if (!bPrimaryDeadline) return -1;
-    }
-    
-    // Both have deadlines, compare them
-    if (aPrimaryDeadline && bPrimaryDeadline) {
-      const aDeadline = getDeadlineInLocalTime(aPrimaryDeadline.date, aPrimaryDeadline.timezone || a.timezone);
-      const bDeadline = getDeadlineInLocalTime(bPrimaryDeadline.date, bPrimaryDeadline.timezone || b.timezone);
-      
-      if (!aDeadline || !bDeadline) {
-        if (!aDeadline && !bDeadline) return 0;
-        if (!aDeadline) return 1;
-        if (!bDeadline) return -1;
-      }
-      
-      if (aDeadline && bDeadline) {
-        return aDeadline.getTime() - bDeadline.getTime();
-      }
-    }
-    
-    return 0;
+  const now = new Date();
+  const withTime = conferences.map((conf) => {
+    const primary = getPrimaryDeadline(conf, now);
+    const utc = primary
+      ? parseDeadlineToUtc(primary.date, primary.timezone || conf.timezone)
+      : null;
+    return {
+      conf,
+      timestamp: utc ? utc.getTime() : null,
+    };
   });
-} 
+
+  withTime.sort((a, b) => {
+    if (a.timestamp === null && b.timestamp === null) return 0;
+    if (a.timestamp === null) return 1;
+    if (b.timestamp === null) return -1;
+    return a.timestamp - b.timestamp;
+  });
+
+  return withTime.map((entry) => entry.conf);
+}

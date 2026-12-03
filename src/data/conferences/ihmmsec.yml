@@ -31,6 +31,10 @@
   full_name: 15th ACM Workshop on Information Hiding and Multimedia Security
   link: https://www.ihmmsec.org
   deadlines:
+  - type: special_session
+    label: Special Session Proposals
+    date: '2026-12-14 23:59:59'
+    timezone: AoE
   - type: submission
     label: Paper Submission
     date: '2027-02-15 23:59:59'
@@ -48,7 +52,7 @@
   end: '2027-06-25'
   city: Pittsburgh, PA
   country: USA
-  note: "Workshop dates and location confirmed on the official website (ACM approval in process). Deadlines are ESTIMATES based on the 2024-2026 editions (submission mid-February, notification mid-April, camera-ready early May); the official call for papers has not been published yet. Special-session proposals were due in early-to-mid December in previous years."
+  note: "Annual ACM workshop dedicated to watermarking, steganography, steganalysis, multimedia forensics, and content authentication (15th edition). Submission site opens Jan 11, 2027; double-blind review. Special sessions follow regular submission rules and have open slots."
   tags:
   - signal-processing
   - computer-vision

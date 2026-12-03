@@ -1,14 +1,12 @@
-import { Search } from "lucide-react";
+import { Search, CalendarDays } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router";
-import { CalendarDays } from "lucide-react";
 
 interface HeaderProps {
   onSearch: (query: string) => void;
-  showEmptyMessage?: boolean;
 }
 
-const Header = ({ onSearch, showEmptyMessage = false }: HeaderProps) => {
+const Header = ({ onSearch }: HeaderProps) => {
   return (
     <header className="bg-white border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,11 +15,13 @@ const Header = ({ onSearch, showEmptyMessage = false }: HeaderProps) => {
             <Link to="/" className="flex items-center gap-2">
               <img
                 src="/logo.svg"
-                alt="MM Forensics Deadlines Logo"
+                alt="Conference and Workshop Deadlines for MM Forensics Logo"
                 className="h-8 w-8"
               />
               <span className="font-bold text-primary">
-                <span className="hidden md:inline text-xl">Conference and Workshop Deadlines for MM Forensics</span>
+                <span className="hidden md:inline text-xl">
+                  Conference and Workshop Deadlines for MM Forensics
+                </span>
                 <span className="md:hidden text-lg">MM Forensics Deadlines</span>
               </span>
             </Link>
@@ -49,13 +49,6 @@ const Header = ({ onSearch, showEmptyMessage = false }: HeaderProps) => {
             </div>
           </div>
         </div>
-        {showEmptyMessage && (
-          <div className="max-w-4xl mx-auto mt-2 mb-0 text-center">
-            <p className="text-sm bg-amber-50 text-amber-800 py-2 px-4 rounded-md inline-block">
-              There are no upcoming conferences for the selected categories - enable "Show past conferences" to see previous ones
-            </p>
-          </div>
-        )}
       </div>
     </header>
   );

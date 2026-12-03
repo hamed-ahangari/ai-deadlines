@@ -80,7 +80,6 @@ const conferenceSchema = z.object({
   deadlines: nullable(z.array(deadlineEntrySchema)),
   timezone: nullable(timezoneSchema),
   date: z.string().min(1, "Date is required"),
-  place: nullable(z.string()),
   city: nullable(z.string()),
   country: nullable(z.string()),
   venue: nullable(z.string()),
@@ -95,15 +94,9 @@ const conferenceSchema = z.object({
   end: nullable(z.union([z.string(), z.date()])),
   rankings: nullable(z.string()),
   hindex: nullable(z.number()),
-  rebuttal_period_start: nullable(z.string()),
   rebuttal_period_end: nullable(z.string()),
   final_decision_date: nullable(z.string()),
   review_release_date: nullable(z.string()),
-  submission_deadline: nullable(z.string()),
-  timezone_submission: nullable(z.string()),
-  commitment_deadline: nullable(z.string()),
-  paperslink: nullable(z.string()),
-  pwclink: nullable(z.string()),
   era_rating: nullable(z.string()),
 });
 
