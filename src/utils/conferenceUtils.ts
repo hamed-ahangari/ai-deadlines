@@ -3,19 +3,22 @@ import { parseDeadlineToUtc } from './dateUtils';
 import { getPrimaryDeadline } from './deadlineUtils';
 
 /**
- * Format `city, country` for compact display.
+ * Format `city, country` for compact display (deduplicating city-states like Singapore).
  */
 export function getCityCountry(
-  conference: Pick<Conference, 'city' | 'country'>
+  conference: { city?: string | null; country?: string | null }
 ): string {
-  return [conference.city, conference.country].filter(Boolean).join(', ');
+  const parts = [conference.city, conference.country].filter(
+    (part): part is string => Boolean(part)
+  );
+  return Array.from(new Set(parts)).join(', ');
 }
 
 /**
  * Format full location preferring `venue`, then `city, country`.
  */
 export function getLocationString(
-  conference: Pick<Conference, 'venue' | 'city' | 'country'>,
+  conference: { venue?: string | null; city?: string | null; country?: string | null },
   fallback = ''
 ): string {
   if (conference.venue) {

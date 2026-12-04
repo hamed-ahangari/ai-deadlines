@@ -102,8 +102,36 @@
   year: 2027
   id: siggraph27
   full_name: Conference on Computer Graphics and Interactive Techniques
-  link: https://www.siggraph.org/
-  deadlines: []
+  link: https://s2027.siggraph.org/program/technical-papers/
+  deadlines:
+    - type: abstract
+      label: Submission Form & Conflicts
+      date: '2027-01-21 22:00:00'
+      timezone: UTC
+    - type: submission
+      label: Technical Papers Deadline
+      date: '2027-01-28 22:00:00'
+      timezone: UTC
+    - type: supplementary
+      label: Upload Deadline
+      date: '2027-01-29 22:00:00'
+      timezone: UTC
+    - type: review_release
+      label: Reviews Released & Rebuttal Begins
+      date: '2027-03-08 22:00:00'
+      timezone: UTC
+    - type: rebuttal_end
+      label: Rebuttals Due
+      date: '2027-03-15 22:00:00'
+      timezone: UTC
+    - type: notification
+      label: Decisions Announced
+      date: '2027-04-05 22:00:00'
+      timezone: UTC
+    - type: camera_ready
+      label: Final Version Deadline
+      date: '2027-05-11 22:00:00'
+      timezone: UTC
   city: Anaheim
   country: USA
   venue: Anaheim Convention Center, Anaheim, California
@@ -113,3 +141,4 @@
   era_rating: a
   tags:
   - computer-graphics
+  note: "All deadlines are 22:00 UTC/GMT (no extensions). Single Technical Papers submission track (accepted as Journal/ACM TOG or Conference Paper). Mandatory author commitment to review; published prior work cut-off Dec 14, 2026."

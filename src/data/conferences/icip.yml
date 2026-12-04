@@ -21,3 +21,40 @@
   tags:
   - computer-vision
   - signal-processing
+
+- title: ICIP
+  year: 2027
+  id: icip27
+  full_name: IEEE International Conference on Image Processing
+  link: https://2027.ieeeicip.org/
+  deadlines:
+  - type: submission
+    label: Regular & Special Session Paper Submission
+    date: '2027-03-31 23:59:59'
+    timezone: AoE
+  - type: review_release
+    label: Reviews Released
+    date: '2027-06-25 23:59:59'
+    timezone: AoE
+  - type: rebuttal_end
+    label: Author Rebuttal Deadline
+    date: '2027-07-07 23:59:59'
+    timezone: AoE
+  - type: notification
+    label: Paper Acceptance Notification
+    date: '2027-08-06 23:59:59'
+    timezone: AoE
+  - type: camera_ready
+    label: Final Paper Submission
+    date: '2027-08-11 23:59:59'
+    timezone: AoE
+  date: November 29 - December 3, 2027
+  start: '2027-11-29'
+  end: '2027-12-03'
+  city: Singapore
+  country: Singapore
+  venue: Sands Expo and Convention Centre, Singapore
+  note: "All deadlines are 23:59 AoE. Regular & Special Session papers (6 pages inclusive) and OJ-SP journal track papers (9 pages) are both due March 31, 2027. Official dates at <a href='https://2027.ieeeicip.org/important-dates/'>2027.ieeeicip.org/important-dates</a>."
+  tags:
+  - computer-vision
+  - signal-processing

@@ -11,6 +11,7 @@ import {
   getNextUpcomingDeadline,
   hasOpenSubmissions,
 } from "../src/utils/deadlineUtils.ts";
+import { getCityCountry } from "../src/utils/conferenceUtils.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONFERENCES_DIR = path.resolve(__dirname, "../src/data/conferences");
@@ -77,7 +78,7 @@ function buildLlmsTxt(open: ReturnType<typeof toFeedEntry>[], generated: string)
     for (const c of open) {
       const nd = c.next_deadline;
       const ndStr = nd ? ` — next: ${nd.label} ${nd.date} ${nd.timezone ?? ""}`.trimEnd() : "";
-      const loc = [c.city, c.country].filter(Boolean).join(", ");
+      const loc = getCityCountry(c);
       lines.push(
         `- **${c.title} ${c.year}**${c.full_name ? ` (${c.full_name})` : ""}${loc ? ` — ${loc}` : ""}${ndStr}${c.link ? ` — ${c.link}` : ""}`
       );

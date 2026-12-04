@@ -40,3 +40,31 @@
   - machine-learning
   - computer-vision
   note: All info can be found <a href='https://iccv.thecvf.com/Conferences/2025/CallForPapers'>here</a>.
+
+- title: ICCV
+  year: 2027
+  id: iccv27
+  full_name: IEEE/CVF International Conference on Computer Vision
+  link: https://iccv.thecvf.com/Conferences/2027
+  deadlines:
+    - type: workshop_proposal
+      label: Workshop Proposal Submission
+      date: '2027-02-17 23:59:59'
+      timezone: AoE
+    - type: workshop_notification
+      label: Workshop Proposal Notification
+      date: '2027-03-24 23:59:59'
+      timezone: AoE
+  date: October 3-7, 2027
+  start: '2027-10-03'
+  end: '2027-10-07'
+  city: Hong Kong
+  country: China
+  venue: Hong Kong Convention and Exhibition Centre (HKCEC)
+  era_rating: a
+  rankings: 'CCF: A, CORE: A*, THCPL: A'
+  tags:
+  - machine-learning
+  - computer-vision
+  note: "Official main paper submission deadline has not been announced yet. Workshops & Tutorials: Oct 3-4, 2027; Main Conference: Oct 5-7, 2027. Official dates and Call for Workshops can be found <a href='https://iccv.thecvf.com/Conferences/2027/Dates'>here</a>."
+
